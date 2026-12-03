@@ -39,7 +39,7 @@
         "@coordination-network/credential": "workspace:^",
         "@coordination-network/identity": "workspace:^",
         "@coordination-network/issuer-set": "workspace:^",
-        "@coordination-network/revocation-registry": "workspace:^",
+        "@coordination-network/revocation-registry": "0.3.0",
         "@coordination-network/user-app-link": "workspace:^",
         "@coordination-network/user-client": "workspace:^",
         "@coordination-network/wallet": "workspace:^",

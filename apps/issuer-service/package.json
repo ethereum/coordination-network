@@ -14,7 +14,7 @@
         "@coordination-network/network-member-client": "workspace:^",
         "@coordination-network/network-member-governance": "workspace:*",
         "@coordination-network/network-member-proof": "workspace:^",
-        "@coordination-network/revocation-registry": "workspace:^",
+        "@coordination-network/revocation-registry": "0.3.0",
         "@coordination-network/user-client": "workspace:^",
         "@coordination-network/zk-artifacts": "workspace:^",
         "@noble/hashes": "^1.8.0",

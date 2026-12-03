@@ -51,6 +51,8 @@ const projects: Config["projects"] = fs
         displayName: name,
         setupFiles: ["dotenv/config"],
         moduleNameMapper: {
+            "^@coordination-network/revocation-registry$":
+                "<rootDir>/../../node_modules/@coordination-network/revocation-registry",
             "@coordination-network/(.*)/(.*)": "<rootDir>/../$1/src/$2",
             "@coordination-network/(.*)": "<rootDir>/../$1/src"
         },
