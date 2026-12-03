@@ -13,6 +13,7 @@
         "declarationDir": "types",
         "typeRoots": ["node_modules/@types", "types"],
         "paths": {
+            "@coordination-network/revocation-registry": ["./node_modules/@coordination-network/revocation-registry"],
             "@coordination-network/*": ["./packages/*/src"]
         }
     }

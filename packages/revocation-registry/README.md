@@ -85,18 +85,18 @@ registry.predecessorIndexOf(commitment) // unrevoke, updateCommitment
 
 ## API
 
-| Member                                                                    | Purpose                                                                 |
-| ------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `new RevocationRegistry(commitments?, scheme?)`                           | Create a registry. `scheme` defaults to `poseidonScheme`.               |
-| `root`, `depth`, `size`, `commitments`, `leaves`, `leafSlots`             | State. `root` is `0` while empty; `leafSlots` is the lossless view.     |
-| `isRevoked(c)`, `indexOf(c)`                                              | Lookups. `indexOf` is a physical slot, not a position in `commitments`. |
-| `revoke(c)`, `revokeMany(cs)`, `unrevoke(c)`, `updateCommitment(o, n)`    | Writes.                                                                 |
-| `generateProof(c)`                                                        | Membership (`proofType: 0`) or non-membership (`proofType: 1`) proof.   |
-| `verifyProof(p)`, `RevocationRegistry.verifyProof(p, scheme?)`            | Against this registry's root, or the proof's own root.                  |
-| `lowLeafIndexOf`, `lowLeafIndicesOf`, `predecessorIndexOf`                | Predecessor indices.                                                    |
-| `export()`, `import(s, validate?, scheme?)`, `fromLeaves(slots, scheme?)` | Snapshots and rebuilding.                                               |
-| `toCommitment(v, scheme?)`, `toFieldElement(v, scheme?)`                  | Validate a commitment or field element.                                 |
-| `poseidonScheme`, `sha256Scheme`, `RevocationScheme`                      | Built-in schemes and the scheme type.                                   |
+| Member                                                                    | Purpose                                                                                |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `new RevocationRegistry(commitments?, scheme?)`                           | Create a registry. `scheme` defaults to `poseidonScheme`.                              |
+| `root`, `depth`, `size`, `commitments`, `leaves`, `leafSlots`             | State. `root` is the sentinel leaf hash while empty; `leafSlots` is the lossless view. |
+| `isRevoked(c)`, `indexOf(c)`                                              | Lookups. `indexOf` is a physical slot, not a position in `commitments`.                |
+| `revoke(c)`, `revokeMany(cs)`, `unrevoke(c)`, `updateCommitment(o, n)`    | Writes.                                                                                |
+| `generateProof(c)`                                                        | Membership (`proofType: 0`) or non-membership (`proofType: 1`) proof.                  |
+| `verifyProof(p)`, `RevocationRegistry.verifyProof(p, scheme?)`            | Against this registry's root, or the proof's own root.                                 |
+| `lowLeafIndexOf`, `lowLeafIndicesOf`, `predecessorIndexOf`                | Predecessor indices.                                                                   |
+| `export()`, `import(s, validate?, scheme?)`, `fromLeaves(slots, scheme?)` | Snapshots and rebuilding.                                                              |
+| `toCommitment(v, scheme?)`, `toFieldElement(v, scheme?)`                  | Validate a commitment or field element.                                                |
+| `poseidonScheme`, `sha256Scheme`, `RevocationScheme`                      | Built-in schemes and the scheme type.                                                  |
 
 ## Notes
 

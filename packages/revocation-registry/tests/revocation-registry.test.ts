@@ -47,10 +47,10 @@ function replaced(): RevocationRegistry {
 
 describe("RevocationRegistry", () => {
     describe("construction", () => {
-        it("starts empty with a zero root", () => {
+        it("starts empty with the sentinel leaf hash as root", () => {
             const tree = new RevocationRegistry()
 
-            expect(tree.root).toBe(0n)
+            expect(tree.root).toBe(revocationHashes.leaf(0n, 0n, TAG_LEAF))
             expect(tree.size).toBe(0)
             expect(tree.depth).toBe(0)
             expect(tree.commitments).toEqual([])
@@ -204,8 +204,13 @@ describe("RevocationRegistry", () => {
     })
 
     describe("generateProof", () => {
-        it("refuses to prove anything against an empty registry", () => {
-            expect(() => new RevocationRegistry().generateProof(A)).toThrow("empty registry")
+        it("proves non-membership against an empty registry", () => {
+            const tree = new RevocationRegistry()
+            const proof = tree.generateProof(A)
+
+            expect(proof.proofType).toBe(PROOF_TYPE.NON_MEMBERSHIP)
+            expect(proof.leaf).toEqual({ value: 0n, nextValue: 0n })
+            expect(tree.verifyProof(proof)).toBe(true)
         })
 
         it("returns a non-membership proof for a credential that is not revoked", () => {
@@ -433,7 +438,7 @@ describe("RevocationRegistry", () => {
         })
 
         it("rebuilds an empty registry from no slots", () => {
-            expect(RevocationRegistry.fromLeaves([]).root).toBe(0n)
+            expect(RevocationRegistry.fromLeaves([]).root).toBe(new RevocationRegistry().root)
         })
 
         it.each([

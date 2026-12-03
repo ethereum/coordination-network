@@ -2619,6 +2619,17 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@coordination-network/revocation-registry@npm:0.3.0":
+  version: 0.3.0
+  resolution: "@coordination-network/revocation-registry@npm:0.3.0"
+  dependencies:
+    "@noble/hashes": "npm:^1.8.0"
+    "@zk-kit/lean-imt-plus": "npm:0.1.2"
+    poseidon-lite: "npm:0.3.0"
+  checksum: 10/f9b656698c9b6d94a26213b87bb834446a770a59042914e7b3851ec8ce753d23ac5beed3a1aa0a6c2e2c920229e7db3e64c1ac0f94f80a81129bef2cf2947e26
+  languageName: node
+  linkType: hard
+
 "@coordination-network/revocation-registry@npm:^0.2.1":
   version: 0.2.1
   resolution: "@coordination-network/revocation-registry@npm:0.2.1"
@@ -2629,13 +2640,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@coordination-network/revocation-registry@workspace:^, @coordination-network/revocation-registry@workspace:packages/revocation-registry":
+"@coordination-network/revocation-registry@workspace:packages/revocation-registry":
   version: 0.0.0-use.local
   resolution: "@coordination-network/revocation-registry@workspace:packages/revocation-registry"
   dependencies:
     "@noble/hashes": "npm:^1.8.0"
     "@rollup/plugin-typescript": "npm:^12.3.0"
-    "@zk-kit/lean-imt-plus": "npm:0.1.2"
+    "@zk-kit/lean-imt-plus": "npm:0.2.0"
     poseidon-lite: "npm:0.3.0"
     rimraf: "npm:^6.1.3"
     rollup: "npm:^4.62.2"
@@ -2682,7 +2693,7 @@ __metadata:
     "@coordination-network/credential": "workspace:^"
     "@coordination-network/identity": "workspace:^"
     "@coordination-network/issuer-set": "workspace:^"
-    "@coordination-network/revocation-registry": "workspace:^"
+    "@coordination-network/revocation-registry": "npm:0.3.0"
     "@coordination-network/user-app-link": "workspace:^"
     "@coordination-network/user-client": "workspace:^"
     "@coordination-network/wallet": "workspace:^"
@@ -2778,7 +2789,7 @@ __metadata:
     "@coordination-network/credential": "workspace:^"
     "@coordination-network/identity": "workspace:^"
     "@coordination-network/issuer-set": "workspace:^"
-    "@coordination-network/revocation-registry": "workspace:^"
+    "@coordination-network/revocation-registry": "npm:0.3.0"
     "@coordination-network/zk-artifacts": "workspace:^"
     "@noble/curves": "npm:^1.9.7"
     "@noble/hashes": "npm:^1.8.0"
@@ -10191,6 +10202,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@zk-kit/lean-imt-plus@npm:0.2.0":
+  version: 0.2.0
+  resolution: "@zk-kit/lean-imt-plus@npm:0.2.0"
+  dependencies:
+    "@datastructures-js/binary-search-tree": "npm:5.4.0"
+  checksum: 10/eac8e8673c53bd36f056e625ed01b2949509e47fd56da899153f2839ea8ac10b892f240696e4577811b9ad09b489d7bf1dc49b578f3bbe8c7c36715924b2af4c
+  languageName: node
+  linkType: hard
+
 "@zk-kit/lean-imt-sha256.sol@npm:0.1.0":
   version: 0.1.0
   resolution: "@zk-kit/lean-imt-sha256.sol@npm:0.1.0"
@@ -17189,7 +17209,7 @@ __metadata:
     "@coordination-network/network-member-client": "workspace:^"
     "@coordination-network/network-member-governance": "workspace:^"
     "@coordination-network/network-member-proof": "workspace:^"
-    "@coordination-network/revocation-registry": "workspace:^"
+    "@coordination-network/revocation-registry": "npm:0.3.0"
     "@coordination-network/user-client": "workspace:^"
     "@coordination-network/zk-artifacts": "workspace:^"
     "@noble/curves": "npm:^1.9.7"
@@ -17697,7 +17717,7 @@ __metadata:
     "@coordination-network/network-member-client": "workspace:^"
     "@coordination-network/network-member-governance": "workspace:*"
     "@coordination-network/network-member-proof": "workspace:^"
-    "@coordination-network/revocation-registry": "workspace:^"
+    "@coordination-network/revocation-registry": "npm:0.3.0"
     "@coordination-network/user-client": "workspace:^"
     "@coordination-network/zk-artifacts": "workspace:^"
     "@noble/curves": "npm:^1.9.7"

@@ -36,9 +36,9 @@ export class RevocationRegistry {
         )
     }
 
-    /** `0` while the registry is empty. */
+    /** While the registry is empty, the hash of the sentinel leaf alone. */
     public get root(): bigint {
-        return this.leanIMTPlus.root ?? 0n
+        return this.leanIMTPlus.root
     }
 
     public get depth(): number {
@@ -110,10 +110,6 @@ export class RevocationRegistry {
      * a membership proof (`proofType: 0`) if it is.
      */
     public generateProof(commitment: BigNumberish): RevocationProof {
-        if (this.root === 0n) {
-            throw new Error("RevocationRegistry: cannot generate a proof against an empty registry")
-        }
-
         return this.leanIMTPlus.generateProof(checkCommitment(commitment, this.scheme))
     }
 
@@ -140,13 +136,7 @@ export class RevocationRegistry {
      * @returns `0` (the sentinel) for the first revocation.
      */
     public lowLeafIndexOf(commitment: BigNumberish): number {
-        const value = checkCommitment(commitment, this.scheme)
-
-        if (this.root === 0n) {
-            return SENTINEL_INDEX
-        }
-
-        const proof = this.leanIMTPlus.generateProof(value)
+        const proof = this.leanIMTPlus.generateProof(checkCommitment(commitment, this.scheme))
 
         if (proof.proofType === PROOF_TYPE.MEMBERSHIP) {
             throw new Error("RevocationRegistry: the commitment has already been revoked")
