@@ -1,6 +1,6 @@
 {
     "name": "@coordination-network/zk-artifacts",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "description": "Compiled zero-knowledge artifacts for the coordination network: the credential circuit's ACIR bytecode and ABI, and its Barretenberg UltraHonk verification key.",
     "license": "MIT",
     "repository": {
